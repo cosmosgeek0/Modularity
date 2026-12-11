@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\eps}{\epsilon}
+\newcommand{\vp}{\varpi}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\rad}{\operatorname{rad}}
+\title{Uniform Frobenius discriminant ideals for fixed-determinant Galois deformations}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $F$ be any number field and let $\bar r$ be an absolutely irreducible residual representation of dimension $n\geq 2$ with the determinant of a weight-zero, trivial-central-character representation in the Tate convention. We prove a uniform multiple-prime bound for genericity discriminants of $r\oplus(r^{\vee,c}\epsilon^{1-2n})$ when $F$ is CM, and for a corresponding induced representation for arbitrary $F$. Specifically, finitely many completely split rational primes generate an ideal containing a fixed power of the coefficient uniformizer in every member of any finite collection of Artinian lifts. Both the number of primes and the exponent are independent of ramification and precision. The primes may vary. The proof uses a finitely generated abstract subgroup of the absolute Galois group, a central cocharacter of a reductive algebraic monodromy group, Noetherianity, and Chebotarev. We give an algebraic transfer from operator-weighted errors to uniformly bounded $p$-power-weighted errors, including the precise conditional application to degree shifting. The result does not establish residual genericity, integral vanishing, an automorphy lifting theorem, or modularity over arbitrary number fields.
+\end{abstract}
+
+\section{Setup and result}
+Fix $F\subset\overline{\Q}$ of degree $d$, and let $N$ be its normal closure. For a field $L\subset\overline{\Q}$ write $G_L=\Gal(\overline{\Q}/L)$. Let $p$ be a rational prime, $\OO$ the integers of a finite extension of $\Q_p$, $\vp$ a uniformizer, and $k$ the residue field. Write $\eps:G_\Q\to\mathbb Z_p^\times\subset\OO^\times$ for the cyclotomic character taking arithmetic Frobenius at $\ell\ne p$ to $\ell$. We use the contravariant convention for elliptic-curve representations: in dimension two their determinant is $\eps^{-1}$. The corresponding weight-zero determinant in dimension $n$ is $\eps^{-w}$, where $w=n(n-1)/2$.
+
+Fix $n\geq2$ and a continuous, absolutely irreducible representation
+\[
+\bar r:G_F\longrightarrow\GL_n(k),\qquad \det\bar r=\bar\eps^{-w}.
+\]
+A lift is a continuous representation $r:G_F\to\GL_n(A)$ reducing to this specified representation, with $\det r=\eps^{-w}$, where $A$ is a complete Noetherian local $\OO$-algebra with residue field identified with $k$ and with its maximal-ideal topology. In particular, Artinian coefficient rings are finite sets. No restriction on allowed ramification is imposed unless explicitly stated.
+
+Put
+\[
+ V_r=\Ind_{G_F}^{G_\Q}r,\qquad W_r=V_r\oplus(V_r^\vee\otimes\eps^{1-2n}),\qquad m=2nd.
+\]
+The modules are finite free, induction being over a subgroup of finite index. For $g\in G_\Q$ let $x_1,\ldots,x_m$ denote the formal roots of the characteristic polynomial of $W_r(g)$, counted with multiplicities. Define
+\begin{align}
+ D_r(g)&=\prod_{a\ne b}(x_a x_b^{-1}-\eps(g)),\label{eq:D}\\
+ B(g)&=\prod_{j=1}^{2n}(\eps(g)^j-1),\qquad H_r(g)=B(g)D_r(g).\label{eq:H}
+\end{align}
+These are elements of $A$, not just values over fields. Indeed, multiplying the Laurent polynomial in \eqref{eq:D} by $(x_1\cdots x_m)^{m-1}$ gives the symmetric polynomial $\prod_{a\ne b}(x_a-\eps(g)x_b)$; the determinant is a unit. The fundamental theorem of symmetric polynomials therefore gives a universal expression in the coefficients, determinant inverse and $\eps(g)$. This also proves compatibility with change of coefficient ring and continuity. All three functions are invariant under conjugation in $G_\Q$.
+
+For a rational prime $\ell\ne p$ splitting completely in $N$ at which $r$ is unramified at all places above $\ell$, put $H_{r,\ell}=H_r(\Frob_\ell)$ using arithmetic Frobenius. Splitting completely in $F$ is equivalent to splitting completely in $N$: the permutation action on embeddings of $F$ is faithful on $\Gal(N/\Q)$.
+
+\begin{theorem}[Uniform finite-prime bound]\label{thm:main}
+There are integers $t,C\geq1$, depending only on $F,\OO,\bar r$, with the following property. For any finite collection of Artinian lifts $r_j:G_F\to\GL_n(A_j)$ and any finite set $S_0$ of rational primes, there are distinct rational primes $\ell_1,\ldots,\ell_s$, $s\leq t$, outside $S_0\cup\{p\}$ splitting completely in $N$ and unramified for all $r_j$ at all places above them, such that for every $j$,
+\begin{equation}\label{eq:ideal}
+ \vp^C\in(H_{r_j,\ell_1},\ldots,H_{r_j,\ell_s})A_j.
+\end{equation}
+The same $t,C$ work for all ramification sets, all finite collections, and all Artinian precisions. For complete Noetherian coefficient rings the assertion holds modulo any specified positive power of each maximal ideal, with unramifiedness required only of the corresponding reductions. If a finite collection of complete Noetherian lifts is unramified outside a fixed finite set, there is a finite set of completely split primes giving the exact inclusion \eqref{eq:ideal} simultaneously for the complete rings, with the same exponent $C$ (but no bound $t$ asserted in this last statement).
+\end{theorem}
+
+In particular the assertion is meaningful even when no residual genericity test is a unit. It is an ideal containment rather than the assertion that a single test is nonzero, or that at least one test is a unit. For $n=2$ the exponent in the twist of $W_r$ is $-3$. This is the exponent occurring in the Siegel-parabolic construction in \cite[Proposition 2.1.14 and \S3.2]{CN}. The use of all conjugate blocks makes the test independent of the choice of Frobenius representative and gives a uniform result also for fields that are not CM.
+
+\section{The characteristic-zero monodromy argument}
+The following algebraic lemma is independent of Galois theory. We give its proof because merely applying a density statement to each conjugate representation separately does not establish simultaneous nonvanishing.
+
+\begin{lemma}[Central cocharacter]\label{lem:center}
+Let $L$ be an algebraically closed field of characteristic zero, $\Gamma$ a group, $U\subset\Gamma$ a subgroup of finite index $d$, and $U_0=\bigcap_{\gamma\in\Gamma}\gamma U\gamma^{-1}$ its core. Suppose $\chi:\Gamma\to L^\times$ has infinite image and $\rho:U\to\GL_n(L)$ is irreducible with $\det\rho=\chi^{-w}|_U$, where $n\geq2$ and $w=n(n-1)/2$. Form $V=\Ind_U^\Gamma\rho$ and $W=V\oplus V^\vee\chi^{1-2n}$. Define $H(g)$ by \eqref{eq:D}--\eqref{eq:H} with $\chi$ in place of $\eps$. Then some $g\in U_0$ satisfies $H(g)\ne0$.
+\end{lemma}
+\begin{proof}
+First, $V$ is completely reducible. To see this, restriction of an irreducible finite-dimensional representation of $U$ to its normal subgroup $U_0$ is semisimple: choose a nonzero simple $U_0$-submodule and take the sum of its $U$-translates. The sum is semisimple as a sum of simple submodules, and equals the original representation by irreducibility. The restriction of $V$ to $U_0$ is the direct sum of the conjugate restrictions of $\rho$. It is therefore semisimple. If $M\subset V$ is a $\Gamma$-submodule, take a $U_0$-equivariant projection onto $M$ and average its conjugates over the finite quotient $\Gamma/U_0$. The resulting projection is $\Gamma$-equivariant and is the identity on $M$. Characteristic zero makes division by the index legitimate. This proves the assertion.
+
+Let $G$ be the Zariski closure of the image of $\Gamma$ in $\GL(V)\times\mathbb G_m$ under $(V,\chi)$, and write $\chi:G\to\mathbb G_m$ for projection. The representation $V\oplus L(\chi)$ is faithful and completely reducible as a $G$-representation: invariant subspaces for the dense subgroup are the same as those for its closure. The unipotent radical of $G^0$ is normal in $G$. It fixes a nonzero vector in each irreducible constituent, by triangularization of a connected unipotent group; normality makes its fixed subspace $G$-stable. Hence it acts trivially on every constituent. Faithfulness implies that $G^0$ is reductive.
+
+The restriction of $\chi$ to $G^0$ is nontrivial, since the component group $G/G^0$ is finite and $\chi(\Gamma)$ is infinite. It is trivial on the derived subgroup, so is nontrivial on the connected center $Z=Z(G^0)^0$. Choose a cocharacter $\lambda_0:\mathbb G_m\to Z$ with $\chi\circ\lambda_0(z)=z^{a_0}$, $a_0\ne0$. The component group acts on the cocharacter lattice of $Z$ by conjugation. Define $\lambda$ by summing the translates of $\lambda_0$ in this lattice. Since $\chi$ is invariant under conjugation, the exponent of $\chi\circ\lambda$ is $a=|G/G^0|a_0\ne0$. The cocharacter $\lambda$ is central in all of $G$.
+
+The closure of the image of $U_0$ contains $G^0$: its finitely many cosets cover $G$, and hence it contains the identity component. The induced summands of $V$ indexed by $\Gamma/U$ are preserved by $U_0$ and its closure, so $\lambda(z)$ preserves every summand. Moreover $\lambda(z)$ commutes with $\Gamma$, in particular with the conjugate of $U$ stabilizing a summand. On that summand the action of the stabilizer is irreducible. Schur's lemma says that $\lambda$ acts there by a scalar character $z^b$. The determinant identity on the stabilizer, which continues to hold on its closure, gives
+\[
+ nb=-wa,\qquad b=-\frac{n-1}{2}a.
+\]
+In particular $b$ is an integer and is the same on all $d$ summands. The eigenvalues on $W$ along $\lambda$ thus consist of $nd$ copies of $z^b$ and $nd$ copies of $z^{-b+(1-2n)a}$. Their ratios are among $1,z^{na},z^{-na}$. Since $a\ne0$ and $n\geq2$, none of these Laurent monomials is identically $z^a$. Likewise no $z^{ja}-1$ for $1\leq j\leq2n$ is identically zero. Consequently the restriction of $H$ to the image of $\lambda$ is a nonzero Laurent polynomial.
+
+By the symmetric polynomial description above, $H$ is a regular function on $G$. It is nonzero at some point of $G^0$ and therefore not identically zero on the closure of $U_0$. The image of $U_0$ is Zariski dense in that closure by definition. Some $g\in U_0$ has $H(g)\ne0$, as required.
+\end{proof}
+
+\begin{remark}[Adversarial cases]\label{rem:edge}
+No connectedness assumption on monodromy is needed, and the argument does not assume irreducibility on the core. In particular a dihedral or finite-projective-image representation is not excluded. The repeated eigenvalues on the central cocharacter are intentional; the discriminant in \eqref{eq:D} tests the ratio $\chi(g)$, not the ratio $1$. The rank restriction is real: for $n=1,w=0$ the two blocks differ by $\chi^{-1}$, making $D$ identically zero. Irreducibility also cannot simply be dropped: in rank two the reducible lift $1\oplus\eps^{-1}$ has a forbidden ratio everywhere. Finally the determinant is important; for rank two with determinant $\eps^{-2}$ the canonical identity $r^\vee\simeq r\otimes(\det r)^{-1}$ gives $r^\vee\eps^{-3}\simeq r\eps^{-1}$, hence a forbidden ratio on $W$ even for an irreducible $r$. These checks rule out extensions of the lemma based solely on the cyclotomic character having infinite image.
+\end{remark}
+
+\section{Uniformity without fixed ramification}
+\subsection{A finitely generated test subgroup}
+We do not use a Noetherian universal ring of continuous deformations of $G_F$ with unrestricted ramification. Such a use would require a finiteness hypothesis not available here.
+
+Absolute irreducibility and the density theorem for matrix algebras imply that the $k$-span of $\bar r(G_F)$ is $M_n(k)$. For completeness, after extending scalars to an algebraic closure, the algebra spanned by the matrices acts irreducibly; Burnside's matrix algebra theorem gives the full matrix algebra. The dimension of the span is unchanged by scalar extension, giving the claim over $k$. Choose $n^2$ elements $u_i\in G_F$ whose matrices are a basis. Choose finitely many elements of $G_\Q$ mapping onto a set of generators of $\Gal(N/\Q)$, and choose $h\in G_N$ with $\eps(h)$ of infinite order. Such an $h$ exists because $\eps(G_N)$ has finite index in the infinite group $\mathbb Z_p^\times$.
+
+Let $\Gamma$ be the \emph{abstract}, finitely generated subgroup of $G_\Q$ generated by these elements and all $u_i,h$. Put $U=\Gamma\cap G_F$ and $U_0=\Gamma\cap G_N$. The surjectivity to $\Gal(N/\Q)$ implies that $[\Gamma:U]=[G_\Q:G_F]$ and that $U_0$ is the core of $U$ in $\Gamma$. In particular induction from $G_F$ restricted to $\Gamma$ agrees with induction from $U$; this follows by choosing coset representatives in $\Gamma$. The subgroup $U$ is finitely generated, by Schreier's theorem, though we do not need finite presentation. It contains the matrix-basis witnesses $u_i$.
+
+Choose abstract generators $s_1,\ldots,s_b$ of $U$. Form a formal power series ring $P=\OO[[X_{j,ab}]]$ in $bn^2$ variables. Choose a lift $M_j\in\GL_n(\OO)$ of each $\bar r(s_j)$ and set $Y_j=M_j+(X_{j,ab})_{a,b}$. These matrices are invertible over $P$, since their determinants reduce to units in $k$. Define $R$ as the quotient of $P$ by the ideal generated by the entries of $\omega(Y)-1$ for every word $\omega$ in the relations of the abstract group $U$, and by $\det Y_j-\eps(s_j)^{-w}$ for every generator. Every generator of the ideal is in the maximal ideal. The quotient is a complete Noetherian local $\OO$-algebra with residue field $k$: all ideals in a complete Noetherian local ring are closed. The construction gives an abstract representation $r_R:U\to\GL_n(R)$ of determinant $\eps^{-w}$. Any continuous lift $r:G_F\to\GL_n(A)$ restricts to $U$ and is obtained from $r_R$ by a local continuous $\OO$-algebra map $R\to A$. We neither assert nor need continuity of $r_R$ on a profinite completion of $U$.
+
+For $g\in U_0$, define $H_R(g)$ by using $\Ind_U^\Gamma r_R$ and $\eps|_\Gamma$. It specializes to $H_r(g)$ for every lift, by the compatibility of induction and of symmetric polynomials with base change.
+
+\subsection{The ideal contains a power of the uniformizer}
+Let $J=(H_R(g):g\in U_0)\subset R$. Suppose a prime $\mathfrak q$ of $R$ contains $J$ but not $\vp$. Pass to an algebraic closure $L$ of the fraction field of $R/\mathfrak q$. The map $\OO\to L$ is injective since $\vp\notin\mathfrak q$. The specialized representation of $U$ over $L$ is absolutely irreducible: the determinant of the $n^2$ vectorized matrices $r_R(u_i)$ is a unit in $R$, since it is nonzero modulo the maximal ideal, so these matrices span the full matrix algebra also after specialization. The specialized character $\eps|_\Gamma$ has infinite image, since $\eps(h)$ remains of infinite order. The determinant identity and the finite-index and core hypotheses of Lemma~\ref{lem:center} hold. That lemma yields a $g\in U_0$ with $H_R(g)$ nonzero in $L$, contradicting $J\subset\mathfrak q$.
+
+It follows that $\vp\in\rad J$, so $\vp^C\in J$ for some $C\geq1$. Thus there are finitely many $g_1,\ldots,g_t\in U_0$ and $a_i\in R$ such that
+\begin{equation}\label{eq:universal}
+ \vp^C=\sum_{i=1}^t a_i H_R(g_i).
+\end{equation}
+If $R[1/p]$ is zero the same argument is valid (there are no relevant primes); a redundant test can be added to make $t\geq1$. The constants and witnesses depend only on the initial residual data and the choices of the test subgroup, not on any ramification set or lift. This proves a stronger abstract-group version of the desired bound.
+
+\subsection{Chebotarev and the order of quantifiers}
+For a finite collection of Artinian lifts, the representations $W_{r_j}$ have finite image, as do the coefficient-ring-valued cyclotomic characters. Together with the map to $\Gal(N/\Q)$ they factor through a common finite quotient of $G_\Q$. By Chebotarev, for each $g_i$ there exist infinitely many rational primes whose arithmetic Frobenius in that quotient is conjugate to the image of $g_i$. Choose distinct such primes $\ell_i$ outside $S_0$, $p$, and the finitely many primes ramified in the quotient. They split completely in $N$ and all $r_j$ are unramified above them. The latter also follows directly from the induced representations: at a completely split prime, the restrictions of the induced representations to its inertia group are sums of the inertia restrictions at all places above it. The quotient includes $W_{r_j}$, of which $V_{r_j}$ is a direct summand.
+
+Conjugation invariance gives $H_{r_j,\ell_i}=H_{r_j}(g_i)$ in $A_j$. Specializing \eqref{eq:universal} proves \eqref{eq:ideal}. The same argument works for the finite quotients of complete Noetherian lifts by arbitrary specified powers of their maximal ideals. This proves the first two assertions of Theorem~\ref{thm:main}. Notice that the primes are selected \emph{after} the finite collection of representations and precision, while the bound and number of tests are selected \emph{before} them.
+
+For the last assertion use the finite product $A=\prod_j A_j$, complete and Noetherian with respect to the product of the maximal ideals. Include in $S_0$ the rational primes below all allowed ramification sets. Let $J_A$ be the ideal generated by the tuples $(H_{r_j,\ell})_j$ over all completely split primes outside $S_0$. For every positive integer $u$, the preceding argument gives $\vp^C\in J_A+\prod_j\mathfrak m_j^u$. Ideals are closed in this topology (apply Krull intersection to each quotient), so $\vp^C\in J_A$. This membership uses only finitely many of its generators. This gives the exact simultaneous bound without asserting the same number $t$ of primes in the complete-ring case. \qed
+
+\section{Removing a variable operator from an error bound}
+\subsection{Algebraic transfer}
+The utility of Theorem~\ref{thm:main} lies in uniform control of an ideal, not merely of evaluations on fields. We record the elementary but relevant algebra explicitly.
+
+\begin{lemma}[Powers and common errors]\label{lem:powers}
+In a commutative ring $A$ suppose $\vp^C\in(h_1,\ldots,h_s)$, $s\leq t$. For any integer $e\geq1$, one has
+\begin{equation}\label{eq:powers}
+ \vp^{C(1+t(e-1))}\in(h_1^e,\ldots,h_s^e).
+\end{equation}
+In particular this containment holds with generators $f_i$ in place of $h_i^e$ whenever $f_i$ divides $h_i^e$. If $I$ is a common ideal and $(p^u f_i I)^v=0$ for each $i$, where $u\geq0,v\geq1$ are fixed, then
+\begin{equation}\label{eq:nilpotence}
+ (\vp^{C(1+t(e-1))+e_p u} I)^{1+t(v-1)}=0,
+\end{equation}
+where $e_p=\operatorname{ord}_{\vp}(p)$ in $\OO$.
+\end{lemma}
+\begin{proof}
+Expand a power of a linear combination representing $\vp^C$. Every monomial of total degree $1+t(e-1)$ in at most $t$ generators has some exponent at least $e$, proving \eqref{eq:powers}. Now $p^u\vp^{C(1+t(e-1))}$ belongs to the ideal generated by $p^u f_i$. Multiply by $I$ and take the power $1+t(v-1)$. Every product has at least $v$ factors from one of the ideals $p^u f_i I$, hence is zero. Replace $p$ by a unit times $\vp^{e_p}$ to obtain \eqref{eq:nilpotence}.
+\end{proof}
+
+\begin{corollary}[Uniform transfer in varying Artinian rings]\label{cor:transfer}
+Let $A$ range through Artinian local $\OO$-algebras admitting lifts $r$ of the fixed $\bar r$ as above. For each $A$ let $I_A$ be an ideal. Suppose that outside some finite set (allowed to depend on $A$) one has, at every completely split rational prime $\ell$ unramified for $r$, an element $f_{A,\ell}$ dividing $H_{r,\ell}^e$ and an estimate
+\[
+ (p^u f_{A,\ell} I_A)^v=0,
+\]
+with $e,u,v$ independent of $A$ and $\ell$. Then \eqref{eq:nilpotence} holds uniformly in $A$. The analogous conclusion for a module $M_A$ with $p^u f_{A,\ell}M_A=0$ is $\vp^{C(1+t(e-1))+e_pu}M_A=0$.
+\end{corollary}
+\begin{proof}
+Choose the primes in Theorem~\ref{thm:main} after specifying the finite exclusions. Apply Lemma~\ref{lem:powers}; the module version follows directly by taking the linear combination in \eqref{eq:powers}.
+\end{proof}
+
+The same transfer works if the weighted estimates use distinct error ideals $I_{A,\ell}$ provided a common ideal $I_A$ is contained in all of them. The inclusion is essential. If the error ideal is initially defined before quotienting by a common nilpotent ideal $J_0$ with $J_0^b=0$, a uniform nilpotence estimate on the image implies a uniform estimate upstairs by taking the $b$-th power. All exponents here are independent of congruence precision. Consequently a compatible system of such relations survives inverse limits, and the same identities survive coordinatewise products and quotients. No assertion about an integral patched complex follows solely from these identities.
+
+\subsection{The unitary-group discriminant in the CM case}
+Now let $F$ be CM with maximal totally real subfield $F^+$ and conjugation $c$. Suppose $\ell$ splits completely in $F$. Let $P_v(X)$ be the characteristic polynomial of geometric Frobenius on $r|_{G_{F_v}}$ at $v\mid\ell$. In the Tate normalization, the unnormalized Siegel Satake transform of the degree-$2n$ Hecke polynomial is
+\begin{equation}\label{eq:satake}
+ P_v(X)\ell^{n(2n-1)}P_{v^c}^{\vee}(\ell^{1-2n}X),
+\end{equation}
+where for a monic degree-$n$ polynomial with unit constant coefficient $a_0$, $P^\vee(X)=a_0^{-1}X^nP(X^{-1})$. Formula \eqref{eq:satake} is the split case of \cite[Proposition 2.1.14]{CN}, using the Satake convention of \cite{NT16}. It describes $r_v\oplus r_{v^c}^\vee\eps^{1-2n}$. Passing from geometric to arithmetic Frobenius inverts all eigenvalues, but does not change the multiset of their ordered ratios.
+
+For each $\bar v\mid\ell$ of $F^+$ choose one $v$ above it, and let $z_{v,1},\ldots,z_{v,2n}$ be the formal roots of \eqref{eq:satake}. The image in the coefficient ring of the spherical discriminant of \cite[\S2.2.1]{AHTW} is
+\begin{equation}\label{eq:localdelta}
+ \Delta_\ell(r)=\prod_{\bar v\mid\ell}\prod_{a\ne b}(z_{v,a}z_{v,b}^{-1}-\ell).
+\end{equation}
+Indeed, Tate normalization multiplies all normalized Satake eigenvalues in a block by the same scalar, which disappears from ratios. The ratio polynomial is integral in the Hecke coefficients with invertible determinant: no square root of $\ell$ is required in \eqref{eq:localdelta}. Evaluated on an Artinian Hecke quotient with the stated Hecke-polynomial compatibility, the identity is a Laurent-polynomial identity, not an inference from characteristic-zero eigenpoints of the quotient.
+
+Every block used in \eqref{eq:localdelta}, after inversion, occurs among the eigenvalue blocks of $W_r(\Frob_\ell)$: choose the $r_v$ block and the $r_{v^c}^\vee\eps^{1-2n}$ block. These chosen sets of labelled variables are disjoint for distinct $\bar v$. Thus $\Delta_\ell(r)$ divides $D_r(\Frob_\ell)$ in $A$. To justify divisibility in a possibly nonreduced ring, cancel the indicated factors in the Laurent polynomial in formal variables for each $n$-dimensional block. The quotient is separately symmetric in the variables of each block. Express it in their elementary symmetric functions and determinant inverses, which are in $A$; this proves the equality over $A$ itself. The argument also works if both choices $v,v^c$ are included as separate blocks.
+
+The integer factor of \cite[Theorem 2.5.7]{AHTW}, with $p$ there replaced by our auxiliary $\ell$, is
+\[
+ M_\ell=(1-\ell)^{[F^+:\Q](2n-1)}
+ \left(\prod_{j=1}^{2n}(\ell^j-1)\right)^{2n[F^+:\Q]+1}.
+\]
+It divides a fixed power of $B(\Frob_\ell)$. Thus, for any fixed nonnegative integers $a,b$, the operators $M_\ell^a\Delta_\ell(r)^b$ evaluated in $A$ divide $H_{r,\ell}^e$ for an $e$ depending only on $F,n,a,b$. More generally any factor consisting of a bounded product of powers of $1-\ell$ and $\ell^j-1$ ($1\leq j\leq 2n$), times a bounded power of $\Delta_\ell(r)$, has this property. This verifies the divisibility of the explicit geometric factors, including their integer part, rather than just the discriminant of the rank-$n$ representation alone.
+
+\subsection{A precise local--global compatibility consequence}
+We formulate the bridge to lifting as an implication with its geometric input stated separately. This avoids asserting that the requisite degree-shifting estimate has been proved for every field or every level. In \cite[Lemma 5.2.7, Proposition 5.2.8 and \S5.4.2]{AHTW} the desired error estimate is weighted by $p^uT_{n,\ell}^2$ with $T_{n,\ell}$ the Siegel transform of a power of the discriminant times an integer. The explicit factors in Theorem 2.5.7 and the finite set of ranks in Lemma 5.4.3 permit one to bound these powers in terms of the geometric data; the latter lemma also accounts for local systems. Our implication below states uniform bounds as hypotheses. It does not require identifying the various exceptional ideals attached to different primes.
+
+\begin{proposition}[Conditional compatibility improvement]\label{prop:LGC}
+Work over a fixed CM field $F$. Consider finite local Artinian Hecke quotients $A$ with a fixed absolutely irreducible residual determinant represented by $\bar r$. Suppose the following hold, uniformly as the Artinian precision and auxiliary level vary:
+\begin{enumerate}
+\item There is a quotient $B$ of $A$ carrying a continuous Galois representation $r$ of determinant $\eps^{-w}$ lifting $\bar r$, compatible with all the specified unramified Hecke polynomials. For instance $B$ may be a fixed-determinant quotient of a Galois-type Hecke algebra modulo a nilpotent ideal. Assume the set of unramified Hecke places omits only finitely many places at each level.
+\item Fix a $p$-adic place, local weight and Bernstein data. The local--global compatibility condition is the same representable factorization and commutativity condition for every auxiliary rational prime, as in \cite[Definition 5.2.4]{AHTW}.
+\item For every completely split rational prime $\ell$ outside the excluded finite set, there is an ideal $J_\ell$ of $B$ such that this compatibility condition holds modulo $J_\ell$, and
+\[
+ (p^u f_\ell J_\ell)^v=0,
+\]
+where $f_\ell$ is the evaluation of an operator of the form just considered, with bounded exponents, and $u,v$ and the bounds on the exponents are independent of the level, precision and $\ell$.
+\end{enumerate}
+Then there are uniform $C',v'\geq1$ and an ideal $I\subset B$ such that the given local--global compatibility holds over $B/I$ and $(\vp^{C'}I)^{v'}=0$. Equivalently there is a nilpotent ideal $J\subset B$ of uniformly bounded nilpotence degree for which compatibility holds modulo $\vp^{C'}$-torsion in $B/J$.
+\end{proposition}
+\begin{proof}
+There is a canonical common ideal of equations for the condition in (2). More explicitly, let $R_g,R_a$ be the global and local pseudodeformation rings of the residual determinant, and let $R_g\twoheadrightarrow R_g'$ and $R_a\twoheadrightarrow R_a'$ be the quotients imposing the indicated global bounded semistability and local weight/type conditions. The representation over $B$ induces maps $d_g:R_g\to B$ and $d_a:R_a\to B$. Let $Z^\circ$ be the integral Bernstein center with prescribed maps $\eta:Z^\circ\to R_a'$ and $\mathrm{nat}:Z^\circ\to B$. Let $I$ be generated by the images of $\ker(R_g\to R_g')$, $\ker(R_a\to R_a')$, and by $d_a(\widetilde{\eta(z)})-\mathrm{nat}(z)$ for $z\in Z^\circ$, choosing any lift $\widetilde{\eta(z)}\in R_a$. The kernel generators make the ideal independent of these choices. It is precisely the least ideal imposing the two factorizations and commutativity, since the induced map on a quotient of $R_a$ is unique when it exists. This is the content of the two diagrams (5.2.1) and (5.2.2) in \cite{AHTW} expressed as equations.
+
+By (3), $I\subset J_\ell$ for every permitted $\ell$. If the starting weighted estimates are on a larger Hecke algebra, they descend to $B$ by taking images of the exceptional ideals, provided the induced global determinant is the same. This is ensured when both determinants are continuous and have the same characteristic polynomials at all but finitely many places: by Chebotarev and the uniqueness theorem for group determinants \cite[Corollary 1.14]{Chenevier} they agree. The absolute irreducibility assumption ensures that a determinant over a complete local ring with this residual determinant is represented by a representation, by \cite[Theorem 2.22]{Chenevier}; here existence of $r$ over $B$ is already a hypothesis. Fixed determinant must be imposed on $B$, not merely on $\bar r$.
+
+We have verified $f_\ell\mid H_{r,\ell}^e$ with $e$ uniform. Apply Corollary~\ref{cor:transfer} to $I$ to obtain $(\vp^{C'}I)^{v'}=0$. Take $J=\vp^{C'}I$; its nilpotence exponent is at most $v'$. The image of $I$ in $B/J$ is annihilated by $\vp^{C'}$, so quotienting $B/J$ by its $\vp^{C'}$-torsion kills that image and gives compatibility. This establishes the claimed uniform implication.
+\end{proof}
+
+\begin{remark}[Scope of the cited geometric input]\label{rem:scope}
+The original generic-part vanishing of Caraiani--Scholze \cite{CS} and its extensions concerns simultaneous genericity at a split rational prime. The operator-weighted estimate in \cite{AHTW} is already a replacement for that vanishing, and is not a result of this note. The companion \cite[Theorem 4.18 and \S4.19]{AHTW2} uses such weights with nonzero value at a selected automorphic point in a patched Selmer-group argument. The contribution here is the uniform ideal bound over \emph{all} fixed-determinant lifts, including all Artinian precision levels and varying ramification, and the common-error transfer. A targeted literature check found the cited weighted and pointwise arguments, not the exact unrestricted-ramification uniform ideal statement; we make no claim of priority.
+
+One literal issue with the July 2026 preprint warrants care. In version 1, Proposition 5.2.8(1), also repeated in \S5.4.9 and \S5.4.14, uses $S_\ell(F)\cap S\ne\emptyset$ in a condition on every $v\notin S$. With the stated meaning of $S_\ell(F)$ and finite $S$, this appears to make the condition impossible for a CM field: take the compositum of all imaginary quadratic subfields of $F$; complex conjugation is nontrivial on each, and Chebotarev gives infinitely many rational primes inert in all of them and lying under no element of $S$. At any place over such a prime both alternatives fail. This observation concerns the literal text, not the truth of the main characteristic-zero theorem. We do not silently change the inequality or infer the full geometric estimate from that potentially erroneous formulation. Proposition~\ref{prop:LGC} is stated directly in terms of the needed weighted estimates. The December 2026 preprint \cite[Theorem 3.6]{HM} gives an integral compatibility result without a nilpotent ideal in a setting which still assumes decomposed genericity. Its rational compatibility result is not a proof of hypothesis (3) for unrestricted levels without further checking.
+\end{remark}
+
+\section{Patching limits and what remains}
+The new transfer controls a genuine input to the characteristic-zero portion of a patching argument: if the maps from unrestricted deformation rings to finite-level Hecke quotients satisfy the hypotheses of Proposition~\ref{prop:LGC}, the equations for the specified local conditions become nilpotent after inverting $p$, with an exponent uniform across the system. For example, if a patched Noetherian quotient $B_\infty$ and ideal $I_\infty$ are obtained by compatible products, quotients and separated inverse limits of such equations, and the uniform identities descend to every finite stage, then $(\vp^{C'}I_\infty)^{v'}=0$. This follows by applying the identity at every stage and using separatedness. Hence every characteristic-zero prime of $B_\infty$ contains $I_\infty$. It is not legitimate to infer the existence of the compatible patched objects from the identities alone.
+
+A simple algebraic example explains the obstruction to using this result as integral vanishing. Let $S=\OO[[x]]$ and consider the perfect two-term complex $[S\xrightarrow{\vp x}S]$. Its nonzero cohomology is $B=S/(\vp x)$, and the image $I=(x)B$ satisfies $\vp I=0$. After inverting $p$ its support is contained in $x=0$, but its special fiber has the whole one-dimensional $k[[x]]$ support. Passing to characteristic zero does not give the integral codimension or torsion control needed for integral patching. Moreover, even an exact local quotient condition does not prove support on every horizontal component. In $\OO[[x,y]]/(xy)$ the module given by quotienting by $(x)$ has the expected dimension of a component and is nonzero at the common closed point, yet is not supported on the generic point of the component $(y)$. These are algebraic counterexamples to the two inferences, not counterexamples to an automorphy lifting theorem with all its hypotheses.
+
+For elliptic curves, our uniform Frobenius lemma is independent of the signature and of the existence of CM geometry. To turn it into a proof of modularity over arbitrary fields one still needs (at least) the following independent inputs. First, there must be a source of initial residual automorphy in the required degree and weight; the lemma produces no automorphic class. Second, over the field in question one needs the Galois action on localized cohomology, the compatible weighted local conditions at the varying levels and sufficient support/component control to put a specified geometric lift in the automorphic support. The CM Shimura-variety argument cannot simply be used over an arbitrary field. In particular, potential automorphy over an auxiliary field (see \cite{ACC} in the CM case) does not supply unrestricted non-solvable descent, and a field neither totally real nor CM cannot be embedded into a CM field. The last assertion follows since complex conjugation on a CM normal closure is central, and its restriction to a subfield is either trivial (totally real) or a nontrivial involution with totally real fixed field (CM).
+
+The shortest remaining route in a setting with known residual automorphy is thus: verify the weighted compatibility input for the derived Hecke action uniformly, apply the transfer, and prove that the required horizontal component belongs to automorphic support without using integral decomposed-generic vanishing. In the general-field problem even the first geometric input of this route is absent. Alternatively, a descent theorem from a suitable potentially automorphic extension would have to match Frobenius at nonsplit places, not merely at primes that split in the extension. No such general descent result is established here. The result of this note is a multiple-prime substitute for one operator-weighted error, not a resolution of MathDB problem 405788 \cite{target}.
+
+\paragraph{Disclosure.} This manuscript was developed with substantial AI assistance (ChatGPT), including mathematical derivation, checking, literature review, and drafting. It is a research note, not independently peer-reviewed. The contact addresses above are the only byline credits. No claim of priority or solution of the prize problem is made.
+
+\begin{small}
+\begin{thebibliography}{99}
+\bibitem{AHTW} L. A'Campo, B. Hevesi, J. A. Thorne and D. Whitmore, \emph{Local-global compatibility of automorphic Galois representations over CM fields at $p$}, arXiv:2607.11763v1, 13 July 2026. \url{https://arxiv.org/abs/2607.11763v1}. In particular Theorem 2.5.7, Definition 5.2.4, Lemma 5.2.7, Proposition 5.2.8, Lemma 5.4.3.
+\bibitem{AHTW2} L. A'Campo, B. Hevesi, J. A. Thorne and D. Whitmore, \emph{Adjoint Bloch--Kato Selmer groups of regular algebraic automorphic Galois representations}, arXiv:2607.11769v1, 2026. \url{https://arxiv.org/abs/2607.11769v1}. In particular Theorem 4.18 and \S4.19.
+\bibitem{CN} A. Caraiani and J. Newton, \emph{On the modularity of elliptic curves over imaginary quadratic fields}, arXiv:2301.10509v4, 2026. \url{https://arxiv.org/abs/2301.10509v4}. In particular Proposition 2.1.14, Theorem 2.1.28, \S3.2 and \S4.2.
+\bibitem{Chenevier} G. Chenevier, \emph{The $p$-adic analytic space of pseudocharacters of a profinite group and pseudorepresentations over arbitrary rings}, in \emph{Automorphic Forms and Galois Representations}, vol. 1, London Mathematical Society Lecture Note Series 414, Cambridge University Press (2014), 221--285. Corollary 1.14 and Theorem 2.22. \url{https://arxiv.org/abs/0809.0415}.
+\bibitem{HM} B. Hevesi and V. McDonald, \emph{Partially completed cohomology and local-global compatibility over CM fields}, arXiv:2612.01671v1, 1 December 2026. \url{https://arxiv.org/abs/2612.01671v1}. In particular Theorem 3.6.
+\bibitem{NT16} J. Newton and J. A. Thorne, \emph{Torsion Galois representations over CM fields and Hecke algebras in the derived category}, Forum Math. Sigma 4 (2016), e21. \url{https://arxiv.org/abs/1511.04913}. See \S5.1 for the Satake polynomial identity.
+\bibitem{ACC} P. B. Allen, F. Calegari, A. Caraiani, T. Gee, D. Helm, B. V. Le Hung, J. Newton, P. Scholze, R. Taylor and J. A. Thorne, \emph{Potential automorphy over CM fields}, Ann. of Math. 197 (2023), 897--1113. See Definition 4.3.1 and the automorphy lifting arguments in \S6. \url{https://arxiv.org/abs/1812.09999}.
+\bibitem{CS} A. Caraiani and P. Scholze, \emph{On the generic part of the cohomology of non-compact unitary Shimura varieties}, Ann. of Math. 199 (2024), 483--590. \url{https://arxiv.org/abs/1909.01898}.
+\bibitem{target} MathDB, \emph{Modularity of elliptic curves over number fields}, problem 405788. \url{https://mathdb.com/p/405788/modularity-of-elliptic-curves-over-number-fields}.
+\end{thebibliography}
+\end{small}
+\end{document}

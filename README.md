@@ -1,9 +1,17 @@
 # Modularity
 
+## Uniform Frobenius discriminants
+
+[Read the paper (PDF, 10 pages)](uniform-frobenius-discriminants.pdf) · [LaTeX source](uniform-frobenius-discriminants.tex)
+
+Several auxiliary primes can control a discriminant ideal even when a single generic prime is unavailable. Applying this algebraic bound to automorphic support requires a separate step.
+
+## First working paper
+
 [Read the working paper (PDF, 10 pages)](decomposed-generic-obstruction.pdf) · [LaTeX source](decomposed-generic-obstruction.tex)
 
 The paper examines the gap between residual irreducibility and decomposed genericity for elliptic curves over a cyclic CM field. It tests a hypothesis used in modularity arguments.
 
-This is a partial result. The general conjecture remains unresolved by this work. The paper was developed with substantial AI assistance and has not undergone independent peer review. No priority claim is made.
+These are partial results. The general conjecture remains unresolved by this work. The papers were developed with substantial AI assistance and have not undergone independent peer review. No priority claim is made.
 
 Correspondence · admin@cosmosgeek.org · b321014@iiit-bh.ac.in
