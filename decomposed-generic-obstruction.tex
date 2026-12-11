@@ -1,0 +1,236 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=28mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\Frob}{\mathrm{Frob}}
+\newcommand{\im}{\mathrm{im}}
+\newcommand{\Proj}{\mathrm{Proj}}
+\newcommand{\Pone}{\mathbb P^1}
+\title{A simultaneous Frobenius obstruction to\\decomposed genericity for elliptic curves\\over cyclic CM fields}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026 (revised)}
+\begin{document}
+\maketitle
+\begin{abstract}
+Absolute irreducibility on a cyclotomic extension is not sufficient for decomposed genericity over general Galois number fields. We prove this even for the mod-$3$ representations of infinitely many geometrically non-CM elliptic curves over a single cyclic CM field of degree $10$ containing $\zeta_3$ but not $\zeta_5$. The construction combines a cyclically permuted cover of a two-dimensional vector space over $\F_4$ by its five lines, a quaternionic lift, solvable inverse Galois theory, and a split twist of the full-level-$3$ modular curve. We give a finite-group criterion for the obstruction, prove that four distinct conjugate projective kernels cannot suffice to obstruct genericity in this setting, and show that the failure cannot be removed by any finite base extension or quadratic twist. We characterize the equality case of the five-kernel bound. A separate level-$15$ genus calculation and Faltings' theorem show that all but finitely many moduli points in the fixed symplectic mod-$3$ family yield geometrically non-CM modular curves by the established mod-$5$ criterion, notwithstanding the persistent obstruction at $3$. This supplies a counterexample to the general Galois-field assertion in Sanna's Proposition 6.2.1 (2020), while leaving the quadratic-field result of Caraiani--Newton intact. It neither disproves nor proves the modularity conjecture.
+\end{abstract}
+
+\section{The question and the result}
+For a number field $F$ write $G_F=\Gal(\overline{\Q}/F)$, after fixing an embedding into $\overline{\Q}$. The modularity conjecture in MathDB problem 405788 \cite{MathDB} asks for the appropriate cuspidal automorphic representation of $\GL_2(\mathbb A_F)$ attached to an elliptic curve $E/F$ with $\operatorname{End}_F(E)=\mathbb Z$. For a geometrically CM elliptic curve with CM not defined over $F$, the usual construction is automorphic induction from the quadratic field of definition of its CM endomorphisms. The main unknown concerns geometrically non-CM curves over general number fields. The arguments below address a specific hypothesis in automorphy lifting, not the conjecture itself.
+
+\begin{definition}\label{def:dg}
+A continuous representation $r:G_F\to\GL_2(\F_3)$ is \emph{decomposed generic} if some rational prime $\ell\ne3$ splits completely in $F$, the representation is unramified at every $v\mid\ell$, and, writing $\alpha_v,\beta_v$ for the eigenvalues of $r(\Frob_v)$ in $\overline{\F}_3$, both ratios $\alpha_v/\beta_v$ and $\beta_v/\alpha_v$ differ from $\ell$ in $\F_3$. This is the rank-two specialization of Caraiani--Newton \cite[Definition 2.1.27]{CN}. Some references require the ratios also to differ from $1$. When $\zeta_3\in F$ these conditions coincide, because any such $\ell$ is $1\bmod 3$.
+\end{definition}
+
+\begin{theorem}\label{thm:main}
+There exist a cyclic extension $F/\Q$ of degree $10$, with $F$ CM, $\zeta_3\in F$ and $\zeta_5\notin F$, and infinitely many elliptic curves $E/F$ with distinct $j$-invariants such that:
+\begin{enumerate}
+\item $\operatorname{End}_{\overline{\Q}}(E)=\mathbb Z$;
+\item the image of $G_F$ on $E[3]$ is conjugate to a quaternion group $Q_8\subset\SL_2(\F_3)$, and $E[3]|_{G_{F(\zeta_3)}}$ is absolutely irreducible;
+\item $E[3]$ is not decomposed generic, and its restriction to $G_L$ is not decomposed generic for any finite extension $L/F$.
+\end{enumerate}
+In fact the construction realizes one fixed symplectic residual representation by all these elliptic curves.
+\end{theorem}
+
+The statement is existential; no defining polynomial for $F$ or numerical Weierstrass equation is supplied. All the curves share the same residual representation. The proof uses established theorems in inverse Galois theory, descent, and the arithmetic of modular curves. The covering obstruction is proved directly.
+
+\section{The simultaneous condition}
+\begin{proposition}\label{prop:criterion}
+Suppose $F/\Q$ is Galois, $\zeta_3\in F$, and $r:G_F\to\GL_2(\F_3)$ has image $Q_8\subset\SL_2(\F_3)$. Let $M/\Q$ be the normal closure of the field fixed by $\ker r$; put $D=\Gal(M/\Q)$ and $H=\Gal(M/F)$. Let $P:H\to Q_8/\{\pm1\}\cong (\F_4,+)$ be the projective representation. For $d\in D$ define $P_d(h)=P(d^{-1}hd)$ and $K_d=\ker P_d$. Then
+\begin{equation}\label{eq:cover}
+ r\text{ is decomposed generic}\quad\Longleftrightarrow\quad H\ne\bigcup_{d\in D}K_d.
+\end{equation}
+If there are at most four distinct $K_d$, then $r$ is decomposed generic.
+\end{proposition}
+\begin{proof}
+Every noncentral element of $Q_8$ has square $-I$, so its two eigenvalues are the two distinct roots of $X^2+1$ over $\overline{\F}_3$; their ratio is $-1$. Central elements are scalar with ratio $1$. Thus at a prime $\ell$ splitting in $F$, the required condition at $v$ is exactly that $P(\Frob_v)$ be nontrivial.
+
+If $\ell$ is unramified in $M$ and splits in $F$, fix a prime of $M$ over $\ell$ with Frobenius $h\in H$. Conjugating that prime by all of $D$ runs through all primes of $M$ over $\ell$, and hence all primes of $F$ above it. Their projective Frobenius values are given, up to the harmless choice of conjugation convention, by $P_d(h)$. Therefore $\ell$ is a witness if and only if $h$ lies outside the union in \eqref{eq:cover}.
+
+Conversely, for any $h$ outside the union, Chebotarev's theorem for $M/\Q$ gives infinitely many rational primes with Frobenius conjugacy class that of $h$. The complement of the union is $D$-conjugation invariant, and $h\in H$ guarantees complete splitting in $F$. These primes are witnesses. If a witness existed at a prime initially not assumed unramified in $M$, it would in fact be unramified in $M$: its complete splitting in $F$ and unramifiedness for $r$ at every place over it imply unramifiedness in the field fixed by $\ker r$, and then in every conjugate and their compositum. This proves \eqref{eq:cover} without an exceptional-prime loophole.
+
+Each $K_d$ has index $4$ in $H$. If there are $k\le4$ distinct kernels, their common identity element gives
+\[
+ \left|\bigcup_d K_d\right|\le 1+k\left(\frac{|H|}{4}-1\right)<|H|.
+\]
+This proves the final assertion.
+\end{proof}
+
+\begin{proposition}[The equality case]\label{prop:spread}
+In Proposition \ref{prop:criterion}, suppose there are exactly five distinct projective kernels $K_1,\ldots,K_5$ and set $K_* = \bigcap_i K_i$. They cover $H$ if and only if $H/K_*$ is an elementary abelian group of order $16$ and the images of the $K_i$ are five pairwise complementary two-dimensional $\F_2$-subspaces. In this case the five kernels meet pairwise in $K_*$.
+\end{proposition}
+\begin{proof}
+The quotient $V=H/K_*$ embeds into $(Q_8/\{\pm1\})^5$, so it is an $\F_2$-vector space. Write $S_i=K_i/K_*$ and $m=|V|$. Each $S_i$ has size $m/4$. Each pair has intersection of size at least $m/16$, by the codimension bound for intersections. For a cover of $V$, fix $S_1$. We have
+\[
+\frac{3m}{4}=|V\setminus S_1|
+\le\sum_{i=2}^5 |S_i\setminus S_1|
+\le4\left(\frac m4-\frac m{16}\right)=\frac{3m}{4}.
+\]
+Equality gives $|S_i\cap S_1|=m/16$ for $i>1$, and the four sets outside $S_1$ are pairwise disjoint. For any distinct $i,j>1$, the intersection $S_i\cap S_j$ is therefore contained in $S_1\cap S_i$ and $S_1\cap S_j$. The lower bound $m/16$ forces all three intersections to coincide. It follows that all ten pairwise intersections coincide with the common intersection, which is zero in $V$. Hence $m=16$, and the images are complementary two-dimensional subspaces. Conversely, five such subspaces cover $V$, since their disjoint nonzero parts have total size $5(4-1)=15$.
+\end{proof}
+
+\begin{lemma}\label{lem:basechange}
+For any number field $F$, a residual representation in Definition \ref{def:dg} that is not decomposed generic cannot become decomposed generic upon restriction to any finite extension $L/F$. Moreover, in the quaternionic situation of Proposition \ref{prop:criterion}, quadratic twisting cannot remove the obstruction.
+\end{lemma}
+\begin{proof}
+If a rational prime $\ell$ splits completely in $L$, it splits completely in $F$ and for every $w\mid v\mid\ell$ one has $L_w=F_v=\Q_\ell$ via the completion embeddings. Their local Galois groups identify. Thus a witness for the restricted representation is already a witness for the original one. This reasoning does not require $L/F$ to be Galois. For quadratic twists in the quaternionic case the projective representation is unchanged, and the twist still takes values in $Q_8$. If it is not surjective onto $Q_8$, its projective image would nevertheless be all of $Q_8/\{\pm1\}$, which is impossible for any proper subgroup. Applying the proof of Proposition \ref{prop:criterion} in a common normal finite extension for both representations, and using Chebotarev to avoid all ramified primes, gives the same projective criterion for the two. Hence the failure persists.
+\end{proof}
+
+\section{A cyclic cover by five kernels}
+Let $W=(\F_{16},+)$, regarded as a two-dimensional vector space over $\F_4$. Choose $\omega\in\F_{16}^{\times}$ of order $5$, and define
+\[
+ \lambda(x)=\Tr_{\F_{16}/\F_4}(x)=x+x^4,\qquad
+ \lambda_i(x)=\lambda(\omega^i x)\quad(0\le i<5).
+\]
+The kernel of $\lambda$ is precisely $\F_4$: the fixed field of the fourth-power map. Each $\lambda_i$ is $\F_4$-linear and surjective. Its kernel is $\omega^{-i}\F_4$. For distinct $i,j\bmod 5$, these lines differ, since $\omega^{i-j}\notin\F_4^\times$ (whose order is $3$). There are exactly $(16-1)/(4-1)=5$ lines, so
+\begin{equation}\label{eq:lines}
+ W=\bigcup_{i=0}^4\ker\lambda_i.
+\end{equation}
+The map $x\mapsto(\lambda_0(x),\ldots,\lambda_4(x))$ embeds $W$ in $(\F_4)^5$. Its image, denoted by $U$, is stable under the cyclic permutation of the five coordinates: multiplication by $\omega$ on $W$ implements a shift. The $C_5$-module $W$ over $\F_2$ is irreducible, since a primitive fifth root over $\F_2$ has degree $4$ (the order of $2$ modulo $5$). In particular it has no invariant subgroup of index $2$.
+
+Write $Q_8=\langle a,b\mid a^2=b^2=-1,\ ab=-ba\rangle$, with $-1$ central of order $2$. Fix an isomorphism $Q_8/\{\pm1\}\simeq(\F_4,+)$, and write $\bar q$ for the corresponding quotient map. Let
+\begin{equation}\label{eq:group}
+ P_0=\{(q_0,\ldots,q_4)\in Q_8^5:(\bar q_0,\ldots,\bar q_4)\in U\},
+ \qquad \Gamma=P_0\rtimes C_5,
+\end{equation}
+where $C_5$ acts by cyclically shifting the coordinates. The projection $P_0\to U$ is onto with kernel $\{\pm1\}^5$; thus $|P_0|=16\cdot32=512$ and $|\Gamma|=2560$. In particular $\Gamma$ is solvable. Every coordinate projection $P_0\to Q_8$ is surjective, because it is surjective after passage to the quotient by the center, and no proper subgroup of $Q_8$ surjects onto that quotient. By \eqref{eq:lines}, however, every element of $P_0$ has at least one central coordinate. This is exactly the phenomenon needed in \eqref{eq:cover}.
+
+\section{Realizing the obstruction over a CM field}
+By the solvable inverse Galois theorem of Shafarevich \cite{Shafarevich,SW}, there exists a Galois extension $N_0/\Q$ with group $\Gamma$. Let $F_0=N_0^{P_0}$, so $F_0/\Q$ is cyclic of degree $5$. This field is totally real: complex conjugation has trivial image in its odd-order Galois group. Set
+\[
+ F=F_0(\zeta_3),\qquad N=N_0 F.
+\]
+The two fields $F_0$ and $\Q(\zeta_3)$ have coprime degrees, so $F/\Q$ is cyclic of degree $10$, and $F$ is a totally imaginary quadratic extension of the totally real field $F_0$. The field $\Q(\zeta_5)$ has degree $4$ and hence is not contained in $F$.
+
+Restriction identifies $H_0=\Gal(N/F)$ with $\Gal(N_0/N_0\cap F)$ inside $P_0$. Its index in $P_0$ is at most $2$, since $F/F_0$ has degree $2$. The image of $H_0$ in $U$ also has index at most $2$, and is $C_5$-stable: the intersection $N_0\cap F$ is Galois over $\Q$, so its fixing subgroup is normal in $\Gamma$. The irreducibility of $W\simeq U$ just proved forces this image to be all of $U$. Every coordinate map on $H_0$ is therefore onto $Q_8$.
+
+This application of Shafarevich's theorem is only an unrestricted realization of a finite solvable group over $\Q$. Neither $F_0$ nor the quadratic intersection $N_0\cap F$ is prescribed in advance. In particular we do not assert solvability of a quaternionic embedding problem with prescribed local classes, nor require linear disjointness from $\Q(\zeta_3)$ or prescribed inertia at $3$. The argument by the index of $H_0$ deals with both possibilities for the quadratic intersection. The cyclotomic determinant will hold over $F$ by construction; elliptic-curve realizability, including any implicit local restrictions, is proved separately in the next section. No good, ordinary, or unramified reduction hypothesis at $3$ is imposed.
+
+Use the zeroth coordinate of $H_0$ and the following explicit embedding $Q_8\hookrightarrow\SL_2(\F_3)$ to define a continuous representation $r$ of $G_F$:
+\[
+ a\longmapsto A=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ b\longmapsto B=\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+Over $\F_3$, one checks $A^2=B^2=-I$, $AB=-BA$, and both determinants are $1$. The eight matrices generated are distinct. The representation is absolutely irreducible: on a common invariant line over $\overline{\F}_3$, $A$ and $B$ would act by nonzero commuting scalars, contradicting $AB=-BA$ in odd characteristic. Its determinant is the mod-$3$ cyclotomic character of $F$, which is trivial.
+
+To see that $r$ fails decomposed genericity, take any rational prime $\ell\ne3$ unramified in $N$ that splits in $F$. A Frobenius in $\Gal(N/F)$ restricts to an element of $H_0$. At least one coordinate of that element is central. The restriction map $\Gal(N/\Q)\to\Gamma$ is onto. Conjugating the Frobenius by a lift of a suitable power of the coordinate shift makes the zeroth coordinate central; this conjugation corresponds to another prime over $\ell$. At the associated place of $F$, both eigenvalues of $r(\Frob_v)$ have ratio $1$, and $\ell\equiv1\bmod3$. No such rational prime is a witness. If $r$ had any witness, Proposition \ref{prop:criterion} and Chebotarev would produce infinitely many, including primes unramified in $N$. Hence none exists.
+
+The five coordinate kernels in $H_0$ are distinct (surjectivity onto $U$), and every conjugate projective kernel is one of these: conjugation in $P_0$ is trivial on the abelian projective coordinates, and the other factor permutes them. These kernels also descend to the Galois group of the normal closure used in Proposition \ref{prop:criterion}, since the intersection of all conjugate full representation kernels lies in their intersection. Thus the bound of four in that proposition is sharp in terms of the number of distinct conjugate kernels. No minimality assertion about field degree is intended.
+
+\section{Realizing the representation by elliptic curves}
+The remaining issue is that an arbitrary determinant-cyclotomic representation need not automatically be an elliptic curve's $3$-torsion. We verify realization for the above representation rather than assume it.
+
+\begin{lemma}\label{lem:twist}
+Let $k$ be a number field containing $\zeta_3$. Suppose $V$ is a two-dimensional $\F_3$-representation of $G_k$ with image $Q_8\subset\SL_2(\F_3)$. Then there are infinitely many elliptic curves over $k$ with distinct $j$-invariants, no geometric CM, and a $G_k$-equivariant symplectic isomorphism $V\simeq E[3]$ (for a fixed nondegenerate pairing on $V$ valued in $\mu_3$).
+\end{lemma}
+\begin{proof}
+Fix the pairing on $V$ using $\zeta_3$. The fine moduli curve $Y(V)$ classifies elliptic curves with a symplectic identification of the constant-over-$\overline k$ module $V$ with their $3$-torsion, with descent dictated by the specified $G_k$-action. Over $\overline k$ this is the full-level-$3$ curve $Y(3)$; write $X(V)$ for its smooth projective completion. We recall the standard level-$3$ facts (see \cite{KM,RS}): over a field containing $\zeta_3$, the full symplectic level curve $X(3)$ is a projective line and the action of $\SL_2(\F_3)$ on it factors faithfully through $\PSL_2(\F_3)\cong A_4$. Indeed, the degree-$12$ map to the $j$-line has branch orders $2,3,3$ at $1728,0,\infty$, giving genus zero by Riemann--Hurwitz, and its cusps are defined over the cyclotomic field $\Q(\zeta_3)$. The central $-I$ acts trivially on the base because inversion gives an isomorphism between the two marked curves; on the universal elliptic curve it gives the corresponding nontrivial isomorphism. A full marking of level $3$ kills automorphisms of a marked elliptic curve in characteristic zero. In particular the functor of pairs $(E,\phi)$, where $\phi:V\xrightarrow{\sim}E[3]$ is an isomorphism of finite \'etale group schemes preserving the specified pairings, is represented by the descended fine moduli scheme $Y(V)$. Indeed, over a finite Galois extension trivializing $V$, it is the full level functor; transport of the marking supplies its descent datum, and the universal marked curve descends with that datum. Its compactified base action is projective, but the universal family is descended using the original full representation. Consequently a rational point of $Y(V)$ realizes $V$ itself, not just its projectivization or an unspecified quadratic twist.
+
+Choosing a symplectic geometric basis of $V$ identifies the descent cocycle of the completed moduli curve with the projective level-changing action of the representation, taking values in the $V_4$ subgroup of $A_4\subset\PGL_2(k)$. One may use the convention in which level change is a left action by inverse precomposition; on this projective subgroup all elements have order at most $2$. We show this cocycle lifts to a $\GL_2(k)$-valued cocycle.
+
+Choose matrices $C,D\in\GL_2(k)$ representing distinct nonidentity elements of the projective $V_4$. Put $C^2=cI$, $D^2=dI$ with $c,d\in k^\times$. Projective commutation implies $CD=sDC$ for some $s\in k^\times$, and determinants give $s^2=1$. If $s=1$, diagonalize $C$ over $\overline k$ (its eigenvalues are distinct), and $D$ is diagonal in the same basis. As nontrivial projective involutions they then represent the same projective class, a contradiction. Hence $CD=-DC$, and $(CD)^2=-cdI$.
+
+The three involutions of the Klein four subgroup are conjugate by elements of $A_4$, with representatives in $\GL_2(k)$ because the level action is defined over $k$. The square class of the square of a matrix representative is invariant under projective conjugation. Consequently, in $k^\times/k^{\times2}$,
+\[
+ [c]=[d]=[-cd]=[-1],
+\]
+where the last equality follows from $[c][d]=1$. Rescale $C,D$ by elements of $k^\times$ so that $C^2=D^2=-I$. They now generate a copy of $Q_8$ in $\GL_2(k)$ mapping to the specified projective subgroup. Sending the original quaternionic generators to these two matrices gives a lift of the projective descent action of $Q_8$ as a group homomorphism. Composing with the representation of $G_k$ yields the desired cocycle (its values lie in $\GL_2(k)$, so the Galois action on these matrices is trivial).
+
+Nonabelian Hilbert theorem 90 gives
+\[H^1(G_k,\GL_2(\overline k))=1.\]
+The induced projective cohomology class is therefore trivial, so the descended curve $X(V)$ is $k$-isomorphic to $\Pone$. Noncuspidal $k$-points give actual elliptic curves with the full specified symplectic representation, by the fine moduli property. The $j$-map is a nonconstant rational function on this projective line; it has finite fibers.
+
+For completeness, choose a finite place $v$ of $k$ over which some cusp is $k_v$-rational. Such a place exists by Chebotarev applied to a finite Galois extension splitting all cusps. At that cusp the $j$-function has a pole. By density of $k$ in $k_v$, there are $k$-rational noncuspidal points approaching the cusp with $v(j)$ arbitrarily negative (use a local parameter at the cusp). Their $j$-values are nonintegral and infinitely many distinct values occur. Geometric CM $j$-invariants are algebraic integers by the classical integrality theorem for singular moduli \cite{Silverman}; thus all these elliptic curves are geometrically non-CM.
+\end{proof}
+
+Apply Lemma \ref{lem:twist} to $k=F$ and the representation of Section 4. The pairing is $G_F$-invariant because $\zeta_3\in F$ and the determinant is trivial. We obtain infinitely many non-CM elliptic curves with mod-$3$ representation $r$. Lemma \ref{lem:basechange} gives persistence under every finite extension. This finishes the proof of Theorem \ref{thm:main}.
+
+\section{A finite exceptional set for switching to prime five}
+\begin{theorem}\label{thm:five}
+Let $k$ be any number field and $k'/k$ a fixed finite extension. Among elliptic curves $E/k$ for which $E[3]$ is rational over $k'$, only finitely many $j$-invariants can satisfy
+\[
+\im(G_k\longrightarrow \GL_2(\F_5))\not\supseteq\SL_2(\F_5).
+\]
+In particular, for the fixed $F$ and fixed symplectic representation $r$ in Theorem \ref{thm:main}, all but finitely many of the corresponding noncuspidal $F$-points of $X(V)$ yield geometrically non-CM modular elliptic curves, by Caraiani--Newton's mod-$5$ theorem. Infinitely many geometrically non-CM modular elliptic curves thus have the persistent mod-$3$ obstruction of Theorem \ref{thm:main}.
+\end{theorem}
+\begin{proof}
+Put $B=k'(\zeta_3,\zeta_5)$, a single number field independent of $E$. Each $E$ in question admits a full symplectic level-$3$ structure over $B$. Consider the full level-$15$ modular curve over $B$ with the pairings at $3$ and $5$ fixed by the roots of unity. The Chinese remainder theorem describes it as the curve for simultaneous full levels $3$ and $5$. The forgetful cover of $Y(3)$ is finite \'etale, geometrically connected, with group $\SL_2(\F_5)$: analytically the reduction of $\Gamma(3)$ modulo $5$ is surjective by the Chinese remainder theorem and surjectivity of reduction for $\SL_2(\mathbb Z)$. Here the center at level $5$ acts nontrivially on the full cover because the level-$3$ marking is fixed. Quotient by that center gives a geometrically connected Galois cover of $Y(3)$ with group $G=\PSL_2(\F_5)\simeq A_5$. Denote its smooth projective completion by $Z$. The cover is unramified away from the four cusps of $X(3)$. At each cusp, the geometric inertia in $G$ is cyclic of order $5$: a conjugate of the width-$3$ parabolic $\left(\begin{smallmatrix}1&3\\0&1\end{smallmatrix}\right)$ maps to a nontrivial unipotent of order $5$. These statements also follow from the full-level moduli descriptions in \cite{KM}.
+
+For a proper subgroup $J<G$, consider $Z/J\to X(3)$ of degree $n=[G:J]$. At a cusp, inertia acts by cycles of length $1$ or $5$ on $G/J$; if there are $f$ fixed cosets, the ramification contribution is $4(n-f)/5$. We show that it suffices to use covers of genus at least $3$.
+
+If $5\nmid |J|$, no such coset is fixed at any cusp. The simplicity of $A_5$ gives $n\ge5$ (otherwise its nontrivial faithful coset action would embed it in $S_n$ with $n\le4$). Riemann--Hurwitz yields
+\[
+2g(Z/J)-2=-2n+4\cdot\frac{4n}{5}=\frac{6n}{5},
+\qquad g(Z/J)=1+\frac{3n}{5}\ge4.
+\]
+If $5\mid |J|$, the number of Sylow $5$-subgroups of $J$ is $1$ or $6$, since there are six in $A_5$ and the number is $1$ modulo $5$. The latter would imply $30\mid |J|$, impossible for a proper subgroup of the simple group $A_5$ (an index-$2$ subgroup would be normal). Thus $J$ lies in the normalizer $D$ of a Sylow $5$-subgroup, of order $10$. The degree-$6$ cover $Z/D$ has exactly one fixed coset under any order-$5$ inertia element: on the set of the six Sylow $5$-subgroups, such an element fixes only its own Sylow subgroup, since each normalizer has a unique subgroup of order $5$. The remaining five cosets form a $5$-cycle. Hence
+\[
+2g(Z/D)-2=-12+4\cdot4=4,\qquad g(Z/D)=3.
+\]
+For reference, the three familiar maximal subgroup types $A_4,D_{10},S_3$ have indices $5,6,10$ and genera $4,3,7$ respectively. The preceding argument does not require the classification of maximal subgroups.
+
+Faltings' theorem \cite{Faltings} implies that the $B$-points of each of these finitely many intermediate curves of genus greater than one form a finite set. At a $B$-rational noncuspidal point of $Y(3)$ corresponding to $E$ and its level-$3$ marking, the action of $G_B$ on the geometric fiber of the projective level-$5$ cover is given by the projectivization of $E[5]$ (up to a choice of basis). If the projective image is proper in $A_5$, it is contained in some $J$ as above, and its coset in the corresponding quotient fiber is fixed. The point therefore lifts to a $B$-rational point of one of the indicated intermediate covers. It follows that only finitely many $j(E)$ can have proper projective mod-$5$ image over $B$.
+
+If instead that projective image is all of $A_5$, the linear image over $B$ is a subgroup of $\SL_2(\F_5)$ surjecting onto $A_5$. It must be all of $\SL_2(\F_5)$: a proper subgroup would have order $60$ and give a section of the central quotient, whereas a nontrivial projective involution has lifts of order $4$ in $\SL_2(\F_5)$ (a noncentral determinant-one matrix cannot square to $I$ in odd characteristic). Thus the linear image over $k$ also contains $\SL_2(\F_5)$. This proves the finiteness assertion.
+
+For the constructed family, take $k=F$ and $k'$ the splitting field of the fixed $r$. The exceptional $j$-values pull back to finitely many points of $X(V)$ because its $j$-map is finite. For every other point, the mod-$5$ image contains $\SL_2(\F_5)$, and the restriction to $G_{F(\zeta_5)}$ is absolutely irreducible: the determinant is cyclotomic, so the entire $\SL_2(\F_5)$ is already in the restricted image. Since $F/\Q$ is Galois, Allen--Newton \cite[Lemma 2.3]{AN} implies decomposed genericity at $5$. As $F$ is CM and $\zeta_5\notin F$, Caraiani--Newton \cite[Theorem 6.1(2), proof of Corollary 6.1.2]{CN} gives modularity. Their theorem is applied over $F$, not over the auxiliary field $B$ used to establish finiteness. In particular the fact that $B$ contains $\zeta_5$ is immaterial. These curves are geometrically non-CM: for a CM elliptic curve all endomorphisms are defined over an extension of degree at most two, over which the $5$-adic representation is abelian (it acts through the commutative centralizer of the CM field on the rational Tate module). Its mod-$5$ image is therefore solvable, which is incompatible with containing $\SL_2(\F_5)$. The cuspidal weight-zero conclusion is consequently the one in MathDB 405788. By Lemma \ref{lem:twist}, the family has infinitely many distinct $j$-values, and deleting finitely many leaves infinitely many.
+\end{proof}
+
+Allen--Khare--Thorne \cite[Lemma 9.7, arXiv version]{AKT} already prove that, for a fixed cyclotomic-determinant mod-$3$ or mod-$5$ representation, one can find elliptic curves realizing it with full image at a distinct auxiliary prime over a fixed extension and with prescribed nonempty local open conditions; they also construct a decomposed-generic prime. Their proof uses Hilbert irreducibility, and explicitly recalls the rationality of the full-level twists for $3$ and $5$. Thus neither the existence of a suitable prime-switching curve nor the rationality statement of Lemma \ref{lem:twist} is new. The additional conclusion here is finiteness of the exceptional $j$-values for the fixed splitting field at level $3$ and auxiliary prime $5$, rather than existence outside a thin set. The finiteness argument is an application of standard modular-curve geometry and Faltings' theorem, not an effective enumeration of the exceptions. We do not claim that the intermediate modular curves, their genera, the finiteness principle, or the underlying method are new. It does not assert a uniform bound as the splitting field $k'$ varies.
+
+\section{Relation to existing work and limitations}
+\paragraph{A precise correction.} Sanna's thesis \cite[p.~118, Proposition 6.2.1]{Sanna} asserts decomposed genericity from absolute irreducibility over $K(\zeta_3)$ for Galois $K/\Q$. Read with its stated general-field hypothesis, this is false by Theorem \ref{thm:main}, even for elliptic curves and with cyclotomic determinant. The issue in the argument is that Chebotarev controls conjugacy classes in a normal extension over $\Q$; the different conjugate coordinate projections must satisfy the eigenvalue condition \emph{simultaneously}. They cannot be controlled independently by prescribing a class in one image. Our example satisfies absolute irreducibility and, in each individual coordinate, the image contains elements with polynomial $X^2+1$; no single element of the normal-closure group has this polynomial in all coordinates. Caraiani--Newton's Lemma 6.2.2 \cite{CN} proves the implication for quadratic fields using Goursat's lemma; the present example is consistent with that result and does not refute Sanna's intended quadratic-field applications. We make no claim of priority for the counterexample or the finite-group criterion; the targeted literature check is not exhaustive.
+
+\paragraph{What the example cannot show.} Caraiani--Newton \cite[Theorem 5.2]{CN} require decomposed genericity, irreducibility on the cyclotomic extension, inverse cyclotomic determinant in their dual Tate-module convention, potential semistability of weights $(0,1)$, a matching residual automorphic representation and specified local conditions at the lifting prime, with further exceptional-image restrictions. Their Theorem 6.1 is an elliptic-curve modularity result over CM fields not containing $\zeta_5$: either the mod-$3$ or mod-$5$ representation must be decomposed generic and cyclotomically absolutely irreducible. Neither theorem asserts the false implication. Duality preserves the relevant residual eigenvalue-ratio conditions and irreducibility. Our example rules out deriving their mod-$3$ genericity hypothesis from cyclotomic absolute irreducibility alone. It does not refute any theorem with decomposed genericity explicitly assumed, or preclude a different lifting theorem that does not need it. Theorem \ref{thm:five} actually proves that the mod-$5$ route succeeds for all but finitely many points of the fixed family.
+
+\paragraph{Potential modularity is not descent.} The potential automorphy theorem of Allen et al.~\cite{ACC} supplies modularity after a suitable finite extension in the CM setting. Solvable base change and descent \cite{AC} provide a route from automorphy over a solvable Galois extension, with cuspidality and compatibility hypotheses; arbitrary Galois extensions are not covered by this theorem. Meromorphic continuation through a Brauer-induction identity does not in itself produce a cuspidal automorphic representation on the original field. The obstruction here explains why merely changing fields, while retaining a fixed nongeneric residual representation, cannot repair this particular hypothesis.
+
+There is also a separate limitation of the field-change strategy. Every subfield of a totally real field is totally real, and every subfield of a CM field is totally real or CM. To see the latter, take the normal closure $M$ of the CM field. Each conjugate is CM, and complex conjugation commutes with every element of $\Gal(M/\Q)$: this can be checked on the conjugate fields, using the defining relation between their intrinsic CM involution and complex conjugation under any embedding. Thus complex conjugation is central on $M$. For any subfield $K\subset M$, it restricts to an involution of $K$. If it is trivial, all embeddings of $K$ are real; if not, $K$ has no real embedding and is quadratic over its totally real fixed field. In particular a mixed-signature field or a totally imaginary non-CM field cannot be enlarged to a CM field.
+
+Recent manuscripts dated October 2026 claim extensions of modularity over imaginary quadratic fields \cite{OpenAI} and more general totally real and CM fields \cite{LeHung,CMclaim}. In particular Le Hung's Theorem 1.1 is explicitly conditional on geometric inputs from \cite{OpenAI}. His Section 4.4 constructs simultaneous regular-semisimple Frobenius elements using all conjugate factors of a Weil restriction and large auxiliary-prime images. That construction does not invoke Sanna's false assertion. These recent claims are recorded as such; we have not independently verified their full proofs. Even accepting them does not solve modularity over number fields outside those two classes. Likewise the recent local--global compatibility theorem \cite{AHTW} starts with a cuspidal regular algebraic automorphic representation over a CM field; it is not an initial automorphy theorem for arbitrary number fields.
+
+The positive result of Theorem \ref{thm:five} bypasses the small-prime obstruction without changing the original field in the automorphy step. It uses a fixed splitting field solely for the Faltings finiteness argument. Extending it uniformly to all mod-$3$ splitting fields would require more than finiteness for each fixed field. Even that would not address the missing general-number-field lifting and initial residual automorphy. Large residual images and simultaneous Frobenius elements alone give no automorphic starting point outside the currently covered settings. The present note supplies no nonsolvable automorphic descent or arbitrary-field automorphy theorem.
+
+\paragraph{AI assistance.} This research note, including the mathematical construction, proof development, literature comparison, internal proof audit and drafting, was produced with substantial assistance from ChatGPT (GPT-6.2). It is an unrefereed research draft. The contact addresses above do not certify independent verification. No priority or prize-solution claim is made.
+
+\begin{thebibliography}{99}
+\bibitem{ACC} P. B. Allen, F. Calegari, A. Caraiani, T. Gee, D. Helm, B. V. Le Hung, J. Newton, P. Scholze, R. Taylor, J. A. Thorne, \emph{Potential automorphy over CM fields}, Ann. of Math. \textbf{197} (2023), 897--1113. \url{https://arxiv.org/abs/1812.09999}.
+\bibitem{AKT} P. B. Allen, C. Khare, J. A. Thorne, \emph{Modularity of $\GL_2(\F_p)$-representations over CM fields}, arXiv:1910.12986v2, 2022, Lemma 9.7 and Theorem 8.1 (published in Cambridge J. Math. in 2023). \url{https://arxiv.org/abs/1910.12986}.
+\bibitem{AN} P. B. Allen, J. Newton, \emph{Monodromy for some rank two Galois representations over CM fields}, Doc. Math. \textbf{25} (2020), 2487--2506, Lemma 2.3. \url{https://doi.org/10.4171/DM/805}.
+\bibitem{Faltings} G. Faltings, \emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern}, Invent. Math. \textbf{73} (1983), 349--366; erratum, \textbf{75} (1984), 381. \url{https://geodesic.mathdoc.fr/item/IM_1983__73_143051/}.
+\bibitem{AHTW} L. A'Campo, B. Hevesi, J. A. Thorne, D. Whitmore, \emph{Local-global compatibility of automorphic Galois representations over CM fields at $p$}, arXiv:2607.11763, 2026. \url{https://arxiv.org/abs/2607.11763}.
+\bibitem{AC} J. Arthur, L. Clozel, \emph{Simple Algebras, Base Change, and the Advanced Theory of the Trace Formula}, Annals of Mathematics Studies 120, Princeton University Press, 1989.
+\bibitem{CN} A. Caraiani, J. Newton, \emph{On the modularity of elliptic curves over imaginary quadratic fields}, arXiv:2301.10509v4, 2026, especially Definition 2.1.27, Theorems 5.2 and 6.1, and Lemma 6.2.2. \url{https://arxiv.org/html/2301.10509v4}.
+\bibitem{KM} N. M. Katz, B. Mazur, \emph{Arithmetic Moduli of Elliptic Curves}, Annals of Mathematics Studies 108, Princeton University Press, 1985.
+\bibitem{RS} K. Rubin, A. Silverberg, \emph{Families of elliptic curves with constant mod $p$ representations}, in \emph{Elliptic Curves, Modular Forms, and Fermat's Last Theorem}, International Press, 1995. (For background on level twists; the splitting argument used here is proved in Section 5.)
+\bibitem{Sanna} M. Sanna, \emph{On the equivalence of 3-adic Galois representations}, PhD thesis, University of Warwick, 2020, pp. 117--118. \url{https://wrap.warwick.ac.uk/id/eprint/156281/}.
+\bibitem{Shafarevich} I. R. Shafarevich, \emph{Construction of fields of algebraic numbers with given solvable Galois group}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{18} (1954), 525--578. For a complete proof including the necessary corrections, see \cite{SW}.
+\bibitem{SW} A. Schmidt, K. Wingberg, \emph{Safarevic's theorem on solvable groups as Galois groups}, 1998. \url{https://arxiv.org/abs/math/9809211}.
+\bibitem{Silverman} J. H. Silverman, \emph{Advanced Topics in the Arithmetic of Elliptic Curves}, Graduate Texts in Mathematics 151, Springer, 1994, Chapter II (complex multiplication).
+\bibitem{MathDB} MathDB, \emph{Modularity of elliptic curves over number fields}, problem 405788. \url{https://mathdb.com/p/405788/modularity-of-elliptic-curves-over-number-fields}. Justin Sun Prize pilot problem register: \url{https://github.com/TheJustinSunPrize/awards/blob/main/problems/mathdb-pilot.md}.
+\bibitem{OpenAI} OpenAI, \emph{Modularity of elliptic curves over imaginary quadratic fields}, manuscript dated 4 October 2026. \href{https://mathcommunity.github.io/oai-math-revised/papers/Modularity-of-elliptic-curves-over-imaginary-quadratic-fields-October-4-2026/}{Manuscript record (October 4, 2026)}.
+\bibitem{LeHung} B. V. Le Hung, \emph{Modularity of elliptic curves over totally real field and CM fields not containing $\zeta_5$}, manuscript, 8 October 2026. \url{https://hexagonmath.org/2610.00156?version=1}.
+\bibitem{CMclaim} \emph{Every elliptic curve over a CM number field is modular}, manuscript hosted in the CaptainSude repository, attribution revision v1.0.1, 9 October 2026. \url{https://github.com/CaptainSude/elliptic-curves-cm-modularity}.
+\end{thebibliography}
+\end{document}
