@@ -2,11 +2,11 @@
 
 ## Uniform Frobenius discriminants
 
-[Read the paper (PDF, 10 pages)](uniform-frobenius-discriminants.pdf) · [LaTeX source](uniform-frobenius-discriminants.tex)
+[Read the paper (PDF, 19 pages)](uniform-frobenius-discriminants.pdf) · [LaTeX source](uniform-frobenius-discriminants.tex)
 
-Several auxiliary primes can control a discriminant ideal even when a single generic prime is unavailable. Applying this algebraic bound to automorphic support requires a separate step.
+Several auxiliary primes can control a discriminant ideal even when a single generic prime is unavailable. The extension to boundary cohomology gives a bounded-error comparison. Establishing the required equality of support cycles remains open.
 
-## First working paper
+## A simultaneous Frobenius obstruction
 
 [Read the working paper (PDF, 10 pages)](decomposed-generic-obstruction.pdf) · [LaTeX source](decomposed-generic-obstruction.tex)
 
