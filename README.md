@@ -2,9 +2,9 @@
 
 ## Uniform Frobenius discriminants
 
-[Read the paper (PDF, 84 pages)](uniform-frobenius-discriminants.pdf) · [LaTeX source](uniform-frobenius-discriminants.tex)
+[Read the paper (PDF, 91 pages)](uniform-frobenius-discriminants.pdf) · [LaTeX source](uniform-frobenius-discriminants.tex)
 
-**Withdrawal of the earlier unconditional geometric claim.** The proposed removal of decomposed genericity remains conditional on uniform integral comparisons. The new argument with derived Sylow invariants addresses one algebraic step. The separate argument on the exceptional order-three determinant and projective A₄ case retains decomposed genericity and the other stated hypotheses.
+**Withdrawal of the earlier unconditional geometric claim.** The latest version separates the free action on the open Shimura variety from its compactification. Removing decomposed genericity remains conditional on a uniform integral comparison. The exceptional residual image argument retains the other lifting hypotheses.
 
 ## A simultaneous Frobenius obstruction
 
