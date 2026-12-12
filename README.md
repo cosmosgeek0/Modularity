@@ -2,9 +2,9 @@
 
 ## Uniform Frobenius discriminants
 
-[Read the paper (PDF, 68 pages)](uniform-frobenius-discriminants.pdf) · [LaTeX source](uniform-frobenius-discriminants.tex)
+[Read the paper (PDF, 76 pages)](uniform-frobenius-discriminants.pdf)
 
-**Correction to the earlier version.** The dual Satake block requires a different relative twist. Section 16 compares the two branches after choosing inverse separating characters and imposing the target determinant. The paper proposes an automorphy lifting argument in the prepared rank-two CM setting, conditional on the stated arithmetic hypotheses and a seed representation. It does not give modularity over arbitrary fields.
+**Withdrawal of the unconditional geometric claim in the earlier version.** Sections 7, 10, 11 and 16 give proposed arguments. Their use requires the uniform integral comparisons specified in Section 17. In particular, the earlier unconditional verification of Definition 15.1 is withdrawn. The exceptional residual image argument in Theorem 17.1 is separate. Theorem 17.2 is conditional. The source file currently available is for the superseded draft. Use the revised PDF for the mathematical claims.
 
 ## A simultaneous Frobenius obstruction
 
