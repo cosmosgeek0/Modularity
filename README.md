@@ -2,9 +2,9 @@
 
 ## Uniform Frobenius discriminants
 
-[Read the paper (PDF, 76 pages)](uniform-frobenius-discriminants.pdf)
+[Read the paper (PDF, 84 pages)](uniform-frobenius-discriminants.pdf) · [LaTeX source](uniform-frobenius-discriminants.tex)
 
-**Withdrawal of the unconditional geometric claim in the earlier version.** Sections 7, 10, 11 and 16 give proposed arguments. Their use requires the uniform integral comparisons specified in Section 17. In particular, the earlier unconditional verification of Definition 15.1 is withdrawn. The exceptional residual image argument in Theorem 17.1 is separate. Theorem 17.2 is conditional. The source file currently available is for the superseded draft. Use the revised PDF for the mathematical claims.
+**Withdrawal of the earlier unconditional geometric claim.** The proposed removal of decomposed genericity remains conditional on uniform integral comparisons. The new argument with derived Sylow invariants addresses one algebraic step. The separate argument on the exceptional order-three determinant and projective A₄ case retains decomposed genericity and the other stated hypotheses.
 
 ## A simultaneous Frobenius obstruction
 
