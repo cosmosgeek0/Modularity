@@ -2,9 +2,9 @@
 
 ## Uniform Frobenius discriminants
 
-[Read the paper (PDF, 42 pages)](uniform-frobenius-discriminants.pdf) · [LaTeX source](uniform-frobenius-discriminants.tex)
+[Read the paper (PDF, 51 pages)](uniform-frobenius-discriminants.pdf) · [LaTeX source](uniform-frobenius-discriminants.tex)
 
-Several auxiliary primes can control a discriminant ideal even when a single generic prime is unavailable. The extension to boundary cohomology gives a bounded-error comparison. Under the stated patching hypotheses, without the earlier split cyclotomic-order restriction, the special-fibre error is confined to the diamond augmentation locus. The paper derives a conditional component transfer. Simultaneous arithmetic patching remains open.
+Several auxiliary primes can control a discriminant ideal even when a single generic prime is unavailable. The extension to boundary cohomology gives a bounded-error comparison. Under the stated patching hypotheses, without the earlier split cyclotomic-order restriction, the special-fibre error is confined to the diamond augmentation locus. The paper derives a conditional component transfer. For one crystalline type, a uniform geometric bound on the local equations would imply automorphy on the seed component. Comparing two distinct local types and proving the geometric bound remain separate steps.
 
 ## A simultaneous Frobenius obstruction
 
